@@ -1,0 +1,33 @@
+<app-numeric [(value)]="source" label="Source"></app-numeric>
+<div class="tools">
+  <button (click)="reload()">Reload </button>
+  <button (click)="setLocalValue(+myNumberButton.value)">Set local value</button>
+  <input type="number" #myNumberButton>
+</div>
+<!-- <div class="resource-state">
+  <span class="label">Value: </span>
+  <span class="value">{{ apiNumber.value() }}</span>
+  <span class="label">Status: </span>
+  <span class="status" [attr.status]="apiNumber.status()">{{ apiNumber.status() }}</span>
+  @if (apiNumber.isLoading()) {
+    <div class="busy">Loading....</div>
+  }
+</div> -->
+
+<div class="resource-state">
+@if(apiNumberAsync.error()){
+  <span class="label">Error</span>
+  <span class="error">{{ apiNumberAsync.error()?.message }}</span>
+
+
+} @else {
+  <span class="label">Value: </span>
+  <span class="value">{{ apiNumberAsync.value() }}</span>
+
+}
+  <span class="label">Status: </span>
+  <span class="status" [attr.status]="apiNumberAsync.status()">{{ apiNumberAsync.status() }}</span>
+  @if (apiNumber.isLoading()) {
+    <div class="busy">Loading....</div>
+  }
+</div>

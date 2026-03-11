@@ -1,4 +1,5 @@
-import { computed, Directive, ElementRef, input, signal } from "@angular/core";
+import { computed, Directive, input, signal } from "@angular/core";
+
 
 @Directive({
   // eslint-disable-next-line @angular-eslint/directive-selector
@@ -11,9 +12,6 @@ import { computed, Directive, ElementRef, input, signal } from "@angular/core";
 export class RgbDirective {
 
 
-  constructor(private el: ElementRef) {
-    console.log(el)
-  }
   red = input(0)
   green = input(0)
   blue = input(0)

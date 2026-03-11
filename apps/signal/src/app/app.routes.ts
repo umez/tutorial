@@ -24,30 +24,47 @@ export const appRoutes: Route[] = [
     loadComponent: () =>
       import('./fun-with-effect/fun-with-effect').then((m) => m.FunWithEffect),
   },
-  {  path: 'injection-context',
+  {
+    path: 'injection-context',
     loadComponent: () =>
       import('./injection-context/injection-context').then((m) => m.InjectionContext)
   },
-  {  path: 'rxjs-interop',
+  {
+    path: 'rxjs-interop',
     loadComponent: () =>
       import('./rxjs-interop/rxjs-interop').then((m) => m.RxjsInterop)
   },
-  {  path: 'immutability-in-signals',
+  {
+    path: 'immutability-in-signals',
     loadComponent: () =>
       import('./immutability-in-signals/immutability-in-signals').then((m) => m.ImmutabilityInSignals)
   },
-  {  path: 'signal-api',
+  {
+    path: 'signal-api',
     loadComponent: () =>
       import('./signal-api/signal-api').then((m) => m.SignalApi)
   },
-  {  path: 'service-signal',
+  {
+    path: 'service-signal',
     loadComponent: () =>
       import('./service-signal/service-signal').then((m) => m.ServiceSignal)
   },
 
-  {  path: 'router-input',
+  {
+    path: 'router-input',
     loadChildren: () =>
       import('./router-input/router-input.routes').then((m) => m.ROUTER_INPUT_ROUTES),
+  },
+  {
+    path: 'resource-api',
+    loadComponent: () =>
+      import('./resource-api/resource-api').then((m) => m.ResourceApi),
+  }
+  ,
+  {
+    path: 'fun-with-resource-api',
+    loadComponent: () =>
+      import('./fun-with-resource-api/fun-with-resource-api').then((m) => m.FunWithResourceApi),
   }
 
 ];

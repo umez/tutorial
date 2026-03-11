@@ -82,7 +82,7 @@ export class ExamService {
 
 
     this.#generateExam$.pipe(
-      tap(level => this.#isBusy.set(true)),
+      tap(() => this.#isBusy.set(true)),
       switchMap(level => generator.generateExam(level)),
       tap(questions => {
         this.#questions.set(questions);
