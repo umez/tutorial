@@ -1,0 +1,34 @@
+<h1  rgb [red]="30" [green]="150" [blue]="30" > Currency Converter</h1>
+<label for="amount">Amount</label>
+<input type="number" [formControl]="amount">
+
+<br />
+<br />
+
+
+<label for="currency">Currency</label>
+<!-- <select [formControl]="currency">
+  @for(option of currencies; track option) {
+    <option value="{{ option }}">{{ option }}</option>
+  }
+</select> -->
+
+<app-option-selector [options]="currencies"
+  [(selected)]="currency"
+ >
+<span *appOption="let currency" class="currency-option">
+    <img [src]="'/icons/' + currency + '.svg'" alt="{{ currency }}" class="currency-icon"/>
+    {{ currency }}
+  </span>
+</app-option-selector>
+<app-currency-converter
+  [amount]="amount.value!"
+  [currency]="currency()"
+  (refreshRequired)="onRefresh()">
+  />
+
+  <div #divRef></div>
+<!-- <app-currency-converter
+  (refreshRequired)="onRefresh()"
+  [amount]="amount.value!"
+  [currency]="currency.value!"/> -->
