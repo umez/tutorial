@@ -1,0 +1,7 @@
+<input
+  type="search"
+  placeholder="Search..."
+  [value]="stateService.keyword()"
+  (input)="stateService.setKeyword($event.target.value)"
+
+/>

@@ -1,0 +1,9 @@
+{
+  "name": "fun-with-forms-arrays-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/fun-with-forms-arrays-e2e/src",
+  "implicitDependencies": ["fun-with-forms-arrays"],
+  "// targets": "to see all targets run: nx show project fun-with-forms-arrays-e2e --web",
+  "targets": {}
+}

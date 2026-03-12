@@ -1,0 +1,85 @@
+{
+  "name": "book-store-signal",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/book-store-signal/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/book-store-signal",
+        "browser": "apps/book-store-signal/src/main.ts",
+        "tsConfig": "apps/book-store-signal/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/book-store-signal/public"
+          }
+        ],
+        "styles": ["apps/book-store-signal/src/styles.scss"]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "options": {
+        "port": 4202
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "book-store-signal:build:production"
+        },
+        "development": {
+          "buildTarget": "book-store-signal:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "book-store-signal:build",
+        "port": 4202,
+        "staticFilePath": "dist/apps/book-store-signal/browser",
+        "spa": true
+      }
+    },
+    "mock-server": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["node apps/book-store-signal/src/server/main.js"]
+      }
+    }
+  }
+}

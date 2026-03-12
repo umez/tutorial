@@ -1,0 +1,19 @@
+
+@if(stateService.selectedBook.isLoading()) {
+  <app-busy />
+}
+
+@if (stateService.selectedBook.value(); as book) {
+  <div class="book-card">
+    <div class="book-header">
+      <h2 class="book-title">{{ book.title }}</h2>
+      <span class="book-author">by {{ book.author }}</span>
+    </div>
+    <div class="book-description">{{ book.description }}</div>
+
+    <div class="book-stock" [style.--stock]="stateService.selectedStock.value()">
+      <span class="stock-label">Stock:</span>
+      <span class="stock-quantity">{{ stateService.selectedStock.value() }}</span>
+    </div>
+  </div>
+}

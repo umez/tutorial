@@ -1,0 +1,9 @@
+{
+  "name": "book-store-signal-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/book-store-signal-e2e/src",
+  "implicitDependencies": ["book-store-signal"],
+  "// targets": "to see all targets run: nx show project book-store-signal-e2e --web",
+  "targets": {}
+}
