@@ -3,30 +3,76 @@
   <h3>Dinner Review Form</h3>
   <div class="field">
     <label>Username:</label>
-    <input type="text" />
+    <input [formField]="reviewForm.username" type="text"
+    [class.invalid]="reviewForm.username().touched() && reviewForm.username().invalid()"
+     />
+     @for (err of reviewForm.username().errors(); track err.kind) {
+      <div class="error">
+        {{ err.message }}
+      </div>
+     }
   </div>
   <div class="field">
     <label>Role:</label>
-    <select>
+    <select [formField]="reviewForm.role" 
+    [class.invalid]="reviewForm.role().touched() && reviewForm.role().invalid()">
       <option value="user">User</option>
       <option value="author">Author</option>
       <option value="chef">Chef</option>
     </select>
+    @for (err of reviewForm.role().errors(); track err.kind) {
+      <div class="error">
+        {{ err.message }}
+      </div>
+     }
   </div>
   <div class="field">
     <label>Email:</label>
-    <input type="email"/>
+    <input [formField]="reviewForm.email" type="email" [class.invalid]="reviewForm.email().touched() && reviewForm.email().invalid()"/>
+    @for (err of reviewForm.email().errors(); track err.kind) {
+      <div class="error">
+        {{ err.message }}
+      </div>
+     }
   </div>
   <div class="field">
     <label>Description:</label>
-    <textarea></textarea>
+    <textarea [formField]="reviewForm.description" [class.invalid]="reviewForm.description().touched() && reviewForm.description().invalid()"></textarea>
+    @if (descriptionErrors()) {
+    @for (err of reviewForm.description().errors(); track err.kind) {
+      <div class="error">
+        {{ err.message }}
+      </div>
+      }
+     }
   </div>
   <div class="field">
     <label>Rating:</label>
-    <input type="number"/>
+    <input   (change)="onRecommendationChange()" [formField]="reviewForm.rating" type="number" [class.invalid]="reviewForm.rating().touched() && reviewForm.rating().invalid()"/>
+    @for (err of reviewForm.rating().errors(); track err.kind) {
+      <div class="error">
+        {{ err.message }}
+      </div>
+     }
   </div>
 
-  <button>Submit</button>
+  <div class="field">
+    <label>Recommendation:</label>
+    <select
+      [formField]="reviewForm.recommendation"
+    
+      [class.invalid]="reviewForm.recommendation().invalid() && reviewForm.recommendation().touched()"
+    >
+      <option value="no-opinion">No Opinion</option>
+      <option value="recommend">Would Recommend</option>
+      <option value="not-recommend">Would Not Recommend</option>
+    </select>
+    @for(err of reviewForm.recommendation().errors(); track err.kind) {
+      <div class="error">{{err.message}}</div>
+    }
+  </div>
+
+  <button [disabled]="!reviewForm().valid()">Submit</button>
 </div>
 
 <div class="model">
