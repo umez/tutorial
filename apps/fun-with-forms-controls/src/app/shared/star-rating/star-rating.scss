@@ -1,0 +1,21 @@
+:host {
+  display: flex;
+  flex-direction: row;
+
+  span {
+    color: goldenrod;
+    cursor: pointer;
+  }
+
+  &.disabled {
+    span{
+      cursor: not-allowed;
+      color: lightgray;
+    }
+  }
+   &.readonly {
+    span{
+      cursor: unset;
+    }
+  }
+}

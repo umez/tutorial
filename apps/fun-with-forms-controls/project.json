@@ -20,7 +20,10 @@
             "input": "apps/fun-with-forms-controls/public"
           }
         ],
-        "styles": ["apps/fun-with-forms-controls/src/styles.scss"]
+        "styles": [
+          "apps/fun-with-forms-controls/src/styles.scss",
+          "node_modules/material-icons/iconfont/material-icons.css"
+        ]
       },
       "configurations": {
         "production": {

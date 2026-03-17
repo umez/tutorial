@@ -1,0 +1,13 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+
+
+@for(i of stars(); track $index) {
+  <span class="material-icons" (click)="setValue(i)" >
+    @if(value() >= i) {
+      star
+    } @else {
+      star_outline
+    }
+  </span>
+}

@@ -1,2 +1,111 @@
-<app-nx-welcome></app-nx-welcome>
-<router-outlet></router-outlet>
+<!-- eslint-disable @angular-eslint/template/label-has-associated-control -->
+
+@if(submittedSuccessfully()) {
+  <div class="success-box">
+    Form was submitted successfully
+  </div>
+
+}
+
+<div class="form">
+  <h3>Dinner Review Form</h3>
+  <div class="field">
+    <label>Username:</label>
+    <input
+      type="text"
+      [formField]="reviewForm.username"
+      [class.invalid]="reviewForm.username().invalid() && reviewForm.username().touched()"
+    />
+    @for(err of reviewForm.username().errors(); track err.kind) {
+    <div class="error">{{ err.message }}</div>
+    }
+  </div>
+  <div class="field">
+    <label>Role:</label>
+    <select
+      [formField]="reviewForm.role"
+      [class.invalid]="reviewForm.role().invalid() && reviewForm.role().touched()"
+    >
+      <option value="user">User</option>
+      <option value="author">Author</option>
+      <option value="chef">Chef</option>
+    </select>
+    @for(err of reviewForm.role().errors(); track err.kind) {
+    <div class="error">{{ err.message }}</div>
+    }
+  </div>
+  <div class="field">
+    <label>Email:</label>
+    <input
+      type="email"
+      [formField]="reviewForm.email"
+      [class.invalid]="reviewForm.email().invalid() && reviewForm.email().touched()"
+    />
+    @for(err of reviewForm.email().errors(); track err.kind) {
+    <div class="error">{{ err.message }}</div>
+    }
+  </div>
+  <div class="field">
+    <label>Description:</label>
+    <textarea
+      [formField]="reviewForm.description"
+      [class.invalid]="reviewForm.description().invalid() && reviewForm.description().touched()"
+    ></textarea>
+    @for(err of reviewForm.description().errors(); track err.kind) {
+    <div class="error">{{ err.message }}</div>
+    }
+  </div>
+  @for(review of reviewForm.reviews; track $index) {
+    <div class="sub-form">
+      <div class="field">
+        <label>Aspect:</label>
+        <input
+          [formField]="review.aspect"
+          [class.invalid]="review.aspect().invalid() && review.aspect().touched()"
+        />
+        @for(err of review.aspect().errors(); track err.kind) {
+        <div class="error">{{ err.message }}</div>
+        }
+      </div>
+
+      <div class="field">
+        <label>Rating:</label>
+        <input
+          type="number"
+          [formField]="review.rating"
+          [class.invalid]="review.rating().invalid() && review.rating().touched()"
+        />
+        @for(err of review.rating().errors(); track err.kind) {
+        <div class="error">{{ err.message }}</div>
+        }
+      </div>      
+      <div class="field">
+        <label>Recommendation:</label>
+        <select
+          [formField]="review.recommendation"
+          [class.invalid]="review.recommendation().invalid() && review.recommendation().touched()"
+        >
+          <option value="no-opinion">No Opinion</option>
+          <option value="recommend">Would Recommend</option>
+          <option value="not-recommend">Would Not Recommend</option>
+        </select>
+
+        <button (click)="removeReviewItem($index)">Remove Review</button>
+        @for(err of review.recommendation().errors(); track err.kind) {
+        <div class="error">{{ err.message }}</div>
+        }
+      </div>
+    </div>
+    }
+    <button (click)="addReviewItem()">Add Review</button>
+    <!-- [disabled]="!reviewForm().valid()" -->
+  <button (click)="onSubmit()" >Submit</button>
+  @if(reviewForm().submitting()) {
+    please wait.....
+  }
+</div>
+
+<div class="model">
+  <h3>Model Value</h3>
+  <pre><code>{{ model() | json }}</code></pre>
+</div>

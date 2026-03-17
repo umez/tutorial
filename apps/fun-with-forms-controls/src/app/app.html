@@ -1,2 +1,48 @@
-<app-nx-welcome></app-nx-welcome>
-<router-outlet></router-outlet>
+@if(submittedSuccessfully()) {
+<div class="success-box">Form was submitted successfully!</div>
+}
+<div class="form">
+  <h3>Dinner Review Form</h3>
+  <app-field label="Username">
+    <input
+      type="text"
+      [formField]="reviewForm.username"
+    />
+  </app-field>
+  <app-field label="Role">
+    <select
+      [formField]="reviewForm.role"
+    >
+      <option value="user">User</option>
+      <option value="author">Author</option>
+      <option value="chef">Chef</option>
+    </select>
+  </app-field>
+  <app-field label="Email">
+    <input
+      type="email"
+      [formField]="reviewForm.email"
+    />
+  </app-field>
+  <app-field label="Description">
+    <textarea
+      [formField]="reviewForm.description"
+    ></textarea>
+  </app-field>
+
+  <app-review-item-form header="Food"  [formField]="reviewForm.food" />
+
+  <app-review-item-form header="Service"  [formField]="reviewForm.service" />
+
+
+  @if(reviewForm().submitting()) {
+  <div>Please wait...</div>
+  }
+
+  <button (click)="onSubmit()">Submit</button>
+</div>
+
+<div class="model">
+  <h3>Model Value</h3>
+  <pre><code>{{ model() | json }}</code></pre>
+</div>

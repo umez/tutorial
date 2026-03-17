@@ -14,7 +14,7 @@
   </div>
   <div class="field">
     <label>Role:</label>
-    <select [formField]="reviewForm.role" 
+    <select [formField]="reviewForm.role"
     [class.invalid]="reviewForm.role().touched() && reviewForm.role().invalid()">
       <option value="user">User</option>
       <option value="author">Author</option>
@@ -26,15 +26,18 @@
       </div>
      }
   </div>
-  <div class="field">
-    <label>Email:</label>
-    <input [formField]="reviewForm.email" type="email" [class.invalid]="reviewForm.email().touched() && reviewForm.email().invalid()"/>
-    @for (err of reviewForm.email().errors(); track err.kind) {
-      <div class="error">
-        {{ err.message }}
-      </div>
-     }
-  </div>
+  @if(!reviewForm.email().hidden()) {
+    <div class="field">
+      <label>Email:</label>
+      <input [formField]="reviewForm.email" type="email" [class.invalid]="reviewForm.email().touched() && reviewForm.email().invalid()"/>
+      @for (err of reviewForm.email().errors(); track err.kind) {
+        <div class="error">
+          {{ err.message }}
+        </div>
+       }
+    </div>
+
+  }
   <div class="field">
     <label>Description:</label>
     <textarea [formField]="reviewForm.description" [class.invalid]="reviewForm.description().touched() && reviewForm.description().invalid()"></textarea>
@@ -60,7 +63,7 @@
     <label>Recommendation:</label>
     <select
       [formField]="reviewForm.recommendation"
-    
+
       [class.invalid]="reviewForm.recommendation().invalid() && reviewForm.recommendation().touched()"
     >
       <option value="no-opinion">No Opinion</option>
@@ -72,7 +75,9 @@
     }
   </div>
 
-  <button [disabled]="!reviewForm().valid()">Submit</button>
+  <!-- [disabled]="!reviewForm().valid()" -->
+
+  <button  (click)="onSubmit()" >Submit</button>
 </div>
 
 <div class="model">
